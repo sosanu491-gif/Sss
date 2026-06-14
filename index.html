@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Research Portal</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:radial-gradient(circle,#05051a,#000);
+color:white;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 20px;
+}
+
+.logo{
+font-size:24px;
+color:#00f7ff;
+text-shadow:0 0 20px cyan;
+font-weight:bold;
+cursor:pointer;
+}
+
+.btnbar{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:8px 12px;
+border:1px solid cyan;
+background:#111;
+color:white;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+font-size:13px;
+}
+
+.btn:hover{
+box-shadow:0 0 15px cyan;
+transform:scale(1.05);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:15px;
+padding:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+border:1px solid cyan;
+border-radius:15px;
+padding:12px;
+cursor:pointer;
+}
+
+.card img{
+width:100%;
+height:170px;
+object-fit:cover;
+border-radius:10px;
+margin-top:10px;
+}
+
+.modal{
+position:fixed;
+inset:0;
+display:none;
+background:rgba(0,0,0,0.92);
+justify-content:center;
+align-items:center;
+}
+
+.box{
+width:92%;
+height:92%;
+background:#0c0c18;
+border:1px solid cyan;
+border-radius:15px;
+padding:20px;
+overflow-y:auto;
+}
+
+.section{
+margin-bottom:15px;
+padding:12px;
+border-left:3px solid cyan;
+background:rgba(255,255,255,0.03);
+}
+
+img{
+width:100%;
+border-radius:10px;
+margin-top:10px;
+}
+
+h2,h3{color:#00f7ff}
+
+.topTools{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:10px;
+}
+
+.backBtn{
+padding:6px 10px;
+background:#111;
+border:1px solid cyan;
+border-radius:8px;
+cursor:pointer;
+color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo" onclick="home()">🔬 Sanu Labs</div>
+
+<div class="btnbar">
+<button class="btn" onclick="openContact()">Contact</button>
+<button class="btn" onclick="openIdea()">Idea</button>
+<button class="btn" onclick="window.open('https://instagram.com/sanuinferno')">Instagram</button>
+</div>
+</header>
+
+<div class="grid" id="home">
+
+<div class="card" onclick="openPanel('medical')">
+🧬 Medical Science
+<img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80">
+</div>
+
+<div class="card" onclick="openPanel('defence')">
+🛡️ Defence Tech
+<img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=900&q=80">
+</div>
+
+<div class="card" onclick="openPanel('energy')">
+⚡ Energy Systems
+<img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80">
+</div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="box">
+
+<div class="topTools">
+<button class="backBtn" onclick="closePanel()">⬅ Back</button>
+</div>
+
+<div id="content"></div>
+
+</div>
+</div>
+
+<script>
+
+function home(){
+document.getElementById("modal").style.display="none";
+}
+
+function closePanel(){
+document.getElementById("modal").style.display="none";
+}
+
+function section(t,p,s,i,img){
+return `
+<div class="section">
+<h3>${t}</h3>
+<img src="${img}">
+<p><b>Problem:</b> ${p}</p>
+<p><b>Solution:</b> ${s}</p>
+<p><b>Innovation:</b> ${i}</p>
+</div>
+`;
+}
+
+function openPanel(type){
+document.getElementById("modal").style.display="flex";
+
+let data="";
+
+if(type==="medical"){
+data=`
+<h2>🧬 Medical Research</h2>
+
+${section(
+"CRISPR Gene Editing",
+"DNA mutation diseases",
+"Cas9 enzyme fixes DNA",
+"Permanent cure system",
+"https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80"
+)}
+
+${section(
+"AI Tumor Detection",
+"Small cancer detection hard",
+"AI MRI scan analysis",
+"Early prediction system",
+"https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?auto=format&fit=crop&w=900&q=80"
+)}
+`;
+}
+
+if(type==="defence"){
+data=`
+<h2>🛡️ Defence Tech</h2>
+
+${section(
+"Stealth Radar System",
+"Radar detection problem",
+"Wave bending metamaterials",
+"Invisible aircraft tech",
+"https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=900&q=80"
+)}
+`;
+}
+
+if(type==="energy"){
+data=`
+<h2>⚡ Energy Systems</h2>
+
+${section(
+"Solar Glass Energy",
+"Limited solar panels",
+"Transparent energy glass",
+"Buildings power generation",
+"https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80"
+)}
+`;
+}
+
+document.getElementById("content").innerHTML=data;
+}
+
+function openContact(){
+document.getElementById("modal").style.display="flex";
+document.getElementById("content").innerHTML=`
+<h2>📞 Contact</h2>
+<div class="section">
+<p>Instagram: @sanuinferno</p>
+<p>Email: sanu491@gmail.com</p>
+<p>WhatsApp: +91 6299386787</p>
+</div>
+`;
+}
+
+function openIdea(){
+document.getElementById("modal").style.display="flex";
+document.getElementById("content").innerHTML=`
+<h2>💡 Submit Idea</h2>
+<div class="section">
+<input placeholder="Name">
+<textarea rows="5" placeholder="Write idea..."></textarea>
+<button class="btn" onclick="alert('Idea Submitted 🚀')">Submit</button>
+</div>
+`;
+}
+
+</script>
+
+</body>
+</html>
